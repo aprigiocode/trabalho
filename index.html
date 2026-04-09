@@ -1,0 +1,203 @@
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* Smooth scroll para a descida suave até os modelos */
+  html { scroll-behavior: smooth; }
+  
+  .lp { width: 100%; color: var(--color-text-primary); font-family: var(--font-sans); }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .nav-logo { font-size: 18px; font-weight: 500; letter-spacing: 2px; }
+  .nav-logo span { color: #378ADD; }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { font-size: 13px; color: var(--color-text-secondary); text-decoration: none; }
+  .nav-cta { font-size: 13px; background: #042C53; color: #E6F1FB; padding: 8px 18px; border-radius: var(--border-radius-md); border: none; cursor: pointer; text-decoration: none; }
+  
+  .hero { padding: 80px 40px 50px; text-align: center; max-width: 680px; margin: 0 auto; }
+  .hero-badge { display: inline-block; font-size: 11px; letter-spacing: 1.5px; background: #E6F1FB; color: #185FA5; padding: 5px 14px; border-radius: 20px; margin-bottom: 24px; }
+  .hero h1 { font-size: 40px; font-weight: 500; line-height: 1.2; margin-bottom: 20px; }
+  .hero h1 em { font-style: normal; color: #378ADD; }
+  .hero p { font-size: 16px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 36px; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  
+  /* Ajuste para que links pareçam botões */
+  .btn-primary, .btn-secondary { display: inline-block; text-decoration: none; text-align: center; }
+  .btn-primary { background: #042C53; color: #E6F1FB; padding: 12px 28px; border-radius: var(--border-radius-md); border: none; font-size: 14px; cursor: pointer; }
+  .btn-secondary { background: transparent; color: var(--color-text-primary); padding: 12px 28px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-primary); font-size: 14px; cursor: pointer; }
+  
+  .fan-visual { display: flex; justify-content: center; padding: 20px 0 60px; }
+  .fan-ring-outer { width: 150px; height: 150px; border-radius: 50%; border: 2px solid #B5D4F4; display: flex; align-items: center; justify-content: center; }
+  .fan-ring-mid { width: 100px; height: 100px; border-radius: 50%; border: 1.5px solid #85B7EB; display: flex; align-items: center; justify-content: center; }
+  .fan-ring-inner { width: 55px; height: 55px; border-radius: 50%; background: #E6F1FB; border: 1.5px solid #378ADD; display: flex; align-items: center; justify-content: center; }
+  .fan-dot { width: 12px; height: 12px; border-radius: 50%; background: #378ADD; }
+  
+  .section-label { text-align: center; font-size: 11px; letter-spacing: 2px; color: var(--color-text-tertiary); margin-bottom: 12px; }
+  .section-title { text-align: center; font-size: 26px; font-weight: 500; margin-bottom: 8px; }
+  .section-sub { text-align: center; font-size: 15px; color: var(--color-text-secondary); margin-bottom: 40px; }
+  
+  .models { padding: 60px 40px; background: var(--color-background-secondary); }
+  .models-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; max-width: 960px; margin: 0 auto; }
+  .model-card { background: var(--color-background-primary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 26px 22px; }
+  .model-card.featured { border: 2px solid #378ADD; }
+  .model-badge { font-size: 11px; background: #E6F1FB; color: #185FA5; padding: 4px 10px; border-radius: 20px; display: inline-block; margin-bottom: 16px; }
+  .model-badge.highlight { background: #185FA5; color: #E6F1FB; }
+  .model-name { font-size: 22px; font-weight: 500; margin-bottom: 6px; }
+  .model-tagline { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 20px; line-height: 1.5; }
+  .model-price { font-size: 28px; font-weight: 500; color: #185FA5; margin-bottom: 4px; }
+  .model-price span { font-size: 13px; color: var(--color-text-secondary); font-weight: 400; }
+  .model-features { list-style: none; margin: 20px 0 24px; }
+  .model-features li { font-size: 13px; color: var(--color-text-secondary); padding: 7px 0; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; align-items: center; gap: 8px; }
+  .model-features li:last-child { border-bottom: none; }
+  .check { width: 14px; height: 14px; border-radius: 50%; background: #E6F1FB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .check::after { content: ''; display: block; width: 5px; height: 3px; border-left: 1.5px solid #185FA5; border-bottom: 1.5px solid #185FA5; transform: rotate(-45deg) translateY(-1px); }
+  
+  .model-btn { display: block; width: 100%; padding: 11px; border-radius: var(--border-radius-md); font-size: 14px; cursor: pointer; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); text-align: center; text-decoration: none; }
+  .model-btn.primary { background: #042C53; color: #E6F1FB; border: none; }
+  
+  .benefits { padding: 70px 40px; max-width: 900px; margin: 0 auto; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+  .benefit-card { padding: 22px 18px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); background: var(--color-background-primary); }
+  .benefit-icon { width: 36px; height: 36px; border-radius: var(--border-radius-md); background: #E6F1FB; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; }
+  .benefit-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .benefit-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+  .cta-section { padding: 70px 40px; text-align: center; background: var(--color-background-secondary); }
+  .cta-section h2 { font-size: 26px; font-weight: 500; margin-bottom: 12px; }
+  .cta-section p { font-size: 15px; color: var(--color-text-secondary); margin-bottom: 32px; }
+  .cta-form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 460px; margin: 0 auto; }
+  .cta-form input { flex: 1; min-width: 200px; padding: 11px 16px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); color: var(--color-text-primary); font-size: 14px; }
+  .cta-form button { padding: 11px 24px; background: #042C53; color: #E6F1FB; border: none; border-radius: var(--border-radius-md); font-size: 14px; cursor: pointer; }
+  .footer { padding: 28px 40px; border-top: 0.5px solid var(--color-border-tertiary); display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-size: 14px; font-weight: 500; letter-spacing: 2px; }
+  .footer-logo span { color: #378ADD; }
+  .footer-copy { font-size: 12px; color: var(--color-text-tertiary); }
+</style>
+
+<div class="lp">
+  <nav class="nav">
+    <div class="nav-logo">FLUXO<span>CORE</span></div>
+    <div class="nav-links">
+      <a href="#modelos">Modelos</a>
+      <a href="infotec.html">Tecnologia</a>
+      <a href="Auraslide.pdf">Sobre</a>
+    </div>
+    <a href="#modelos">Comprar agora</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">Tecnologia sem hélice</div>
+    <h1>Ar puro.<br>Sem ruído.<br><em>Sem hélice.</em></h1>
+    <p>A Fluxo Core reimaginou o ventilador. Fluxo de ar contínuo, design limpo e silêncio total — para o seu espaço, no seu ritmo.</p>
+    <div class="hero-btns">
+      <a href="#modelos" class="btn-primary">Escolher meu modelo</a>
+      <a href="infotec.html" class="btn-secondary">Ver como funciona</a>
+    </div>
+  </section>
+
+  <div class="fan-visual">
+    <div class="fan-ring-outer">
+      <div class="fan-ring-mid"> 
+        <div class="fan-ring-inner">
+          <div class="fan-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="models" id="modelos">
+    <p class="section-label">Linha de produtos</p>
+    <h2 class="section-title">Três modelos, um conceito</h2>
+    <p class="section-sub">Escolha o que melhor se encaixa no seu ambiente.</p>
+    <div class="models-grid">
+
+      <div class="model-card">
+        <span class="model-badge">Home</span>
+        <div class="model-name">Home</div>
+        <div class="model-tagline">Conforto residencial para o dia a dia. Simples, silencioso e eficiente.</div>
+        <div class="model-price">R$ 35 <span>/ unidade</span></div>
+        <ul class="model-features">
+          <li><div class="check"></div>Fluxo silencioso 360°</li>
+          <li><div class="check"></div>3 velocidades</li>
+          <li><div class="check"></div>Design compacto</li>
+          <li><div class="check"></div>Fácil limpeza</li>
+          <li><div class="check"></div>Bivolt</li>
+        </ul>
+        <a href="infotec.html" class="model-btn">Saiba mais</a>
+      </div>
+
+      <div class="model-card">
+        <span class="model-badge">Urban</span>
+        <div class="model-name">Urban</div>
+        <div class="model-tagline">Para apartamentos e ambientes modernos. Estética clean com mais controle.</div>
+        <div class="model-price">R$ 55 <span>/ unidade</span></div>
+        <ul class="model-features">
+          <li><div class="check"></div>Fluxo silencioso 360°</li>
+          <li><div class="check"></div>5 velocidades</li>
+          <li><div class="check"></div>Design slim premium</li>
+          <li><div class="check"></div>Modo noturno</li>
+          <li><div class="check"></div>Bivolt</li>
+        </ul>
+        <a href="infotec.html" class="model-btn">Saiba mais</a>
+      </div>
+
+      <div class="model-card featured">
+        <span class="model-badge highlight">Mais completo</span>
+        <div class="model-name">Studio</div>
+        <div class="model-tagline">Para home office e ambientes profissionais. Máximo desempenho e controle.</div>
+        <div class="model-price">R$ 100 <span>/ unidade</span></div>
+        <ul class="model-features">
+          <li><div class="check"></div>Fluxo silencioso 360°</li>
+          <li><div class="check"></div>10 velocidades + modo noturno</li>
+          <li><div class="check"></div>Controle remoto incluso</li>
+          <li><div class="check"></div>Timer programável</li>
+          <li><div class="check"></div>Bivolt + filtro de ar</li>
+        </ul>
+        <button class="model-btn primary">Comprar agora</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="benefits">
+    <p class="section-label">Por que Fluxo Core</p>
+    <h2 class="section-title">Tecnologia que faz diferença</h2>
+    <p class="section-sub">Sem hélice, sem risco, sem barulho.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#378ADD" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="#378ADD"/></svg>
+        </div>
+        <div class="benefit-title">Sem hélice exposta</div>
+        <div class="benefit-text">Seguro para crianças e pets. Sem risco de contato com partes móveis.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8 Q8 2 13 8" stroke="#378ADD" stroke-width="1.5" fill="none"/><path d="M3 10 Q8 4 13 10" stroke="#B5D4F4" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div class="benefit-title">Fluxo contínuo</div>
+        <div class="benefit-text">Ar suave e uniforme, sem rajadas. Conforto constante em qualquer velocidade.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="1.5" rx="0.75" fill="#378ADD"/><rect x="6" y="4" width="4" height="1.5" rx="0.75" fill="#B5D4F4"/><rect x="6" y="10" width="4" height="1.5" rx="0.75" fill="#B5D4F4"/></svg>
+        </div>
+        <div class="benefit-title">Ultra silencioso</div>
+        <div class="benefit-text">Menos de 30 dB em operação. Ideal para dormir, trabalhar e gravar.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="4" y="4" width="8" height="8" rx="2" stroke="#378ADD" stroke-width="1.5"/><path d="M6 8h4M8 6v4" stroke="#B5D4F4" stroke-width="1.5"/></svg>
+        </div>
+        <div class="benefit-title">Design minimalista</div>
+        <div class="benefit-text">Estética clean que combina com qualquer decoração moderna.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Pronto para respirar melhor?</h2>
+    <p>Qualquer duvida entra em contato com a Fluxo Core.</p>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">FLUXO<span>CORE</span></div>
+    <div class="footer-copy">© 2025 Fluxo Core. Todos os direitos reservados.</div>
+  </footer>
+</div>
